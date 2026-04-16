@@ -1,81 +1,127 @@
 'use strict';
 
-let number = (Math.trunc(Math.random() * 20) + 1);
+//  Selecting  elements
+const score0El = document.querySelector("#score--0");
+const score1El = document.querySelector("#score--1");
+const diceEl = document.querySelector("#dice");
+const buttonNew = document.querySelector("#button-new");
+const buttonHold = document.querySelector("#button-hold");
+const buttonRoll = document.querySelector("#button-roll");
+const player0El = document.querySelector("#player--0");
+const player1El = document.querySelector("#player--1");
 
 
-const restartGame = () => {
 
-    const messageEl = document.querySelector("#message");
-    const scoreEl = document.querySelector("#score");
+const switchPlayer = () => {
 
-    messageEl.textContent = "Start Guessing";
-    scoreEl.textContent = "20";
-    document.querySelector("#check").disabled = false;
-    document.querySelector("#container").style.backgroundColor = "black";
-    number = Math.trunc(Math.random() * 20) + 1;
-    document.querySelector("#guess").textContent = "0";
+    currentScore = 0;
+    activePlayer = activePlayer === 0 ? 1 : 0
+    player0El.classList.toggle("active-player");
+    player1El.classList.toggle("active-player");
+}
+/*** DEFAULTS ***/
+
+let scores = [0, 0];
+let currentScore = 0;
+let activePlayer = 0;
+
+// default active player at start of game  => player 0
+player0El.classList.add("active-player");
+
+//default playing is true
+let isPlaying = true
+
+//reset game functionality
+
+const resetGame = () => {
+
+
+    //scores reset
+    score0El.textContent = 0;
+    score1El.textContent = 0;
+
+    document.getElementById(`current--${activePlayer}`).textContent = currentScore;
+
+    
+    diceEl.classList.add("hidden");
+
+    scores = [0, 0];
+    currentScore = 0;
+    activePlayer = 0;
+
+    
+
+    player0El.classList.remove("winner-player");
+    player1El.classList.remove("winner-player");
+    player0El.classList.add("active-player");
+    player1El.classList.remove("active-player");
+
+    //default playing is true
+    isPlaying = true
+
+
+
 
 }
 
-const wrongGuess = (hint) => {
+resetGame();
 
-    const messageEl = document.querySelector("#message");
-    const guessedEl = document.querySelector("#guess");
+// rolling dice functionality
 
-    messageEl.textContent = hint;
-    guessedEl.value = "";
-}
+buttonRoll.addEventListener("click", () => {
 
-const handleClick = () => {
+    if (isPlaying) {
+        // generate a random dice roll
+        const dice = Math.trunc(Math.random() * 6) + 1;
+        // display dice
+        diceEl.classList.remove("hidden");
+        diceEl.src = `images/dice-${dice}.png`;
+        // check for rolled; if true, switch to next player
+        if (dice !== 1) {
 
-    const messageEl = document.querySelector("#message");
-    const guessedEl = document.querySelector("#guess");
-    const scoreEl = document.querySelector("#score");
-    const highScoreEl = document.querySelector("#highScore");
-    const guessedNumber = Number(guessedEl.value);
-    const numberContainer = document.querySelector("#number");
+            //add dice number to current score
+            currentScore += dice;
+            document.getElementById(`current--${activePlayer}`).textContent = currentScore;
 
-    if (guessedNumber === number) {
+        }
 
-        messageEl.textContent = "🎉 Correct Number, Restarting in 3 seconds";
-        document.querySelector("#container").style.backgroundColor = "var(--color-green-400)"
-        highScoreEl.textContent = scoreEl.textContent;
-        scoreEl.textContent = String(20);
-        numberContainer.style.transform = "scale(1.25)";
-        setTimeout(restartGame, 3000);
+        else {
+
+            //switch to next player incase dice number === 1
+            document.getElementById(`current--${activePlayer}`).textContent = 0;
+            scores[activePlayer] = 0;
+            activePlayer === 0 ? score0El.textContent = scores[0] : score1El.textContent = scores[1];
+            switchPlayer();
+
+
+        }
+
     }
-    else if (guessedNumber !== number) {
+})
 
-        if (guessedNumber > number) {
+buttonHold.addEventListener("click", () => {
 
-            wrongGuess("Too High!");
+    if (isPlaying) {
+        document.getElementById(`current--${activePlayer}`).textContent = 0;
+        scores[activePlayer] += currentScore;
+        activePlayer === 0 ? score0El.textContent = scores[0] : score1El.textContent = scores[1];
+
+        if (scores[activePlayer] < 10)
+            switchPlayer();
+
+        else {
+
+            document.getElementById(`player--${activePlayer}`).classList.add("winner-player");
+            isPlaying = false;
+            diceEl.classList.add("hidden");
         }
-
-        else if (guessedNumber < number) {
-
-            wrongGuess("Too Low!");
-        }
-
-        scoreEl.textContent = String(Number(scoreEl.textContent) - 1);
-
-        if (Number(scoreEl.textContent) === 0) {
-
-            messageEl.textContent = "Game Lost. Your Score has gone 0 ! Restarting in 3 seconds";
-            document.querySelector("#container").style.backgroundColor = "var(--color-red-800)"
-            document.querySelector("#check").disabled = true;
-            setTimeout(restartGame, 3000);
-        }
-
 
     }
 
+})
+
+buttonNew.addEventListener("click", resetGame);
 
 
 
 
-}
-
-
-
-
-document.querySelector("#check").addEventListener("click", handleClick);

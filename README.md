@@ -1,49 +1,50 @@
-# Number Guessing Game
+# Pig Game
 
-A browser-based number guessing game built with vanilla JavaScript and Tailwind CSS v4.
+A two-player browser-based dice game built with vanilla JavaScript and Tailwind CSS v4. Fully responsive — works on mobile, tablet, and desktop.
 
-## Features
+## How to Play
 
-- Random number generated between 1 and 20 on each round
-- Real-time feedback indicating whether the guess is too high or too low
-- Score tracking that decrements on each incorrect guess
-- High score persistence across rounds within the same session
-- Automatic round reset on win or loss with a 3-second countdown
+- Two players take turns rolling a dice.
+- On each turn, a player can roll as many times as they want. Each roll adds to their **current score**.
+- If a player rolls a 1, their current score is lost and the turn passes to the other player.
+- A player can choose to **Hold**, which adds their current score to their **total score** and ends their turn.
+- The first player to reach a total score of 10 or more wins.
+
+## Controls
+
+| Button | Action |
+|--------|--------|
+| Roll Dice | Roll the dice and accumulate current score |
+| Hold | Bank current score and switch player |
+| New Game | Reset the game to its initial state |
 
 ## Tech Stack
 
 - HTML5
-- Tailwind CSS v4 (via CLI)
-- Vanilla JavaScript (ES6+, strict mode)
+- JavaScript (ES6+)
+- Tailwind CSS v4
 
-## Getting Started
+## Running Locally
 
-### Prerequisites
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-- Node.js installed
+2. Start Tailwind in watch mode:
+   ```bash
+   npx tailwindcss -i input.css -o output.css --watch
+   ```
 
-### Installation
-
-```bash
-npm install
-```
-
-### Development
-
-Run the Tailwind CSS watcher to compile styles on file change:
-
-```bash
-npx @tailwindcss/cli -i ./input.css -o ./output.css --watch
-```
-
-Then open `index.html` in a browser.
+3. Open `index.html` in a browser.
 
 ## Project Structure
 
 ```
 starter/
-  index.html       # Main HTML file
-  script.js        # Game logic
-  input.css        # Tailwind CSS entry point
-  package.json     # Dependencies
+├── index.html       # Game markup
+├── script.js        # Game logic
+├── input.css        # Tailwind source
+├── output.css       # Compiled CSS
+└── images/          # Dice face images
 ```

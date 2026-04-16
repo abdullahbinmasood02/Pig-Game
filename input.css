@@ -1,13 +1,18 @@
 @import "tailwindcss";
 
-@layer base {
-  html {
-    font-size: 45%;
-  }
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+}
 
-  @media (min-width: 768px) {
-    html {
-      font-size: 100%;
+@layer utilities {
+
+    .active-player{
+
+        @apply bg-blue-300;
     }
-  }
+
+    .winner-player{
+
+        @apply bg-blue-900;
+    }
 }
